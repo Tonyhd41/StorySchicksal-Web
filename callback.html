@@ -1,0 +1,13 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>StorySchicksal · TikTok</title>
+<style>body{background:#070c21;color:#fff4db;font:18px/1.6 system-ui;margin:12vh auto;padding:24px;max-width:560px}b{color:#ffbf46}button{background:#ffbf46;border:none;border-radius:20px;padding:14px 22px;font:bold 16px system-ui;cursor:pointer}</style>
+<b>StorySchicksal · Sandbox</b><h1>TikTok-Anmeldung</h1><p id="msg">Starte den Test über das StorySchicksal-Programm auf deinem PC.</p><button hidden id="copy">Anmeldeantwort kopieren</button>
+<script>
+const q=new URLSearchParams(location.search), code=q.get('code'), state=q.get('state');
+history.replaceState(null,'',location.pathname);
+const msg=document.querySelector('#msg'),btn=document.querySelector('#copy');
+if(q.has('error')) msg.textContent='Anmeldung abgebrochen oder abgelehnt. Bitte im Programm neu starten.';
+else if(code&&state&&window.top===window.self){
+msg.textContent='Nur wenn du den Test selbst gestartet hast, kopiere die Antwort und füge sie direkt ins lokale StorySchicksal-Programm ein. Teile sie mit niemandem.';
+btn.hidden=false;
+btn.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({code,state}));msg.textContent='Im Programm einfügen und prüfen lassen. Danach diesen Tab schließen.'}catch{msg.textContent='Kopieren blockiert. Erlaube das Kopieren im Browser und versuche es erneut.'}}}
+</script></html>
